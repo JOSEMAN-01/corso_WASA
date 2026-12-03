@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math"
 )
@@ -28,7 +29,18 @@ func (c Circle) Perimeter() float64 {
 	return 2 * math.Pi * c.Radius
 }
 
-func Testing() {
+/*************** ERRORS **************/
+//another way to define a custom error
+type MyCustomErr struct {
+	lineno uint
+	msg    string
+}
+
+func (e MyCustomErr) Error() string {
+	return fmt.Sprintf("Error line %d: %s", e.lineno, e.msg)
+}
+
+func Intro() {
 	fmt.Println("Hello world")
 	x := int64(50)
 	fmt.Println(x)
@@ -198,4 +210,11 @@ func Testing() {
 	s2 := Circle{Radius: 10}
 	fmt.Println(s2.Area())
 	fmt.Println(s2.Perimeter())
+
+	/*************** ERRORS **************/
+	fmt.Println("*************** ERRORS **************")
+	//We do not import "error" because is a built-in type/interface, but we DO need the "errors" package
+	var err error = errors.New("my custom error")
+	fmt.Println(err)
+
 }

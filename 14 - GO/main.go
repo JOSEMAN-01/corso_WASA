@@ -5,5 +5,6 @@ func main() {
 	fmt.Println("Starting web server at http://localhost:8090")
 	http.ListenAndServe(":8090", nil)*/
 
-	Testing()
+	Intro()
+	Concurrency()
 }
